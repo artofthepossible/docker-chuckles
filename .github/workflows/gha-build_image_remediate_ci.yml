@@ -76,8 +76,8 @@ jobs:
         with:
           version: "lab:latest"
           driver: cloud
-          endpoint: "demonstrationorg/default"
-      - run: echo "✅ Set Up the faster Docker Build Cloud cloud-demonstrationorg-default Buildx status is ${{ job.status }}."
+          endpoint: "artofthepossible/default"
+      - run: echo "✅ Set Up the faster Docker Build Cloud cloud-artofthepossible-default Buildx status is ${{ job.status }}."
       
       # Build and push Docker image with Buildx (don't push on PR)
       # https://github.com/docker/build-push-action
