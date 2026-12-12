@@ -61,6 +61,7 @@ RUN echo "Build directory contents:" && ls -la build/
 #FROM node:23.10.0-slim AS production
 #FROM artofthepossible/dhi-temurin:23.0-alpine3.21-dev_chucklesdev AS production
 FROM node:24-alpine AS production
+RUN apk add --no-cache curl
 
 
 WORKDIR /app
