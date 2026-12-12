@@ -3,7 +3,8 @@
 # Build stage
 #FROM node:23-alpine AS builder
 #FROM demonstrationorg/dhi-temurin:23.0-alpine3.21-dev_chucklesdev AS builder
-FROM artofthepossible/dhi-temurin:23.0-alpine3.21-dev_chucklesdev AS builder
+#FROM artofthepossible/dhi-temurin:23.0-alpine3.21-dev_chucklesdev AS builder
+FROM dhi.io/eclipse-temurin:27-jdk-debian-dev AS builder
 WORKDIR /app
 
 # Install build dependencies
@@ -58,7 +59,8 @@ RUN echo "Build directory contents:" && ls -la build/
 #FROM node:23-alpine AS production
 #FROM node:23.10.0-alpine3.21 AS production
 #FROM node:23.10.0-slim AS production
-FROM artofthepossible/dhi-temurin:23.0-alpine3.21-dev_chucklesdev AS production
+#FROM artofthepossible/dhi-temurin:23.0-alpine3.21-dev_chucklesdev AS production
+FROM dhi.io/eclipse-temurin:27-jdk-debian-dev AS production
 
 
 WORKDIR /app
