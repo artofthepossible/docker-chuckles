@@ -57,14 +57,22 @@ jobs:
       #- run: echo "✅ Log into registry  status is ${{ job.status }}."
 
       #Login against a Github registry
-      - name: Login to GitHub Container Registry
-        uses: docker/login-action@v4
+      #- name: Login to GitHub Container Registry
+      #  uses: docker/login-action@v4
+      #  with:
+      #    registry: ghcr.io
+      #    username: ${{ github.actor }}
+      #    password: ${{ secrets.Gh_TOKEN }}
+      #- run: echo "✅ Log into registry  status is ${{ job.status }}."
+
+       - name: Log into GitHub Container Registry
+        uses: docker/login-action@v4.6.0
         with:
-          registry: ghcr.io
+          registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ secrets.Gh_TOKEN }}
       - run: echo "✅ Log into registry  status is ${{ job.status }}."
-
+      
       # Extract metadata (tags, labels) for Docker
       # https://github.com/docker/metadata-action
       - name: Extract Docker metadata
