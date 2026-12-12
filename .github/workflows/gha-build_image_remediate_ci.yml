@@ -45,6 +45,19 @@ jobs:
           ls ${{ github.workspace }}
       - run: echo "🍏 List files in the repository status is ${{ job.status }}."
 
+      - name: Validate GHCR credentials
+        run: |
+          if [ -z "${{ github.actor }}" ]; then
+            echo "mtu secret (username) is missing or empty."
+            exit 1
+          fi
+          if [ -z "${{ secrets.Gh_TOKEN }}" ]; then
+            echo "GH_KUFULI secret (PAT) is missing or empty."
+            exit 1
+          fi
+          echo "GHCR credentials and image target are configured."
+          echo "Registry:   ${{ env.REGISTRY }}"
+          echo "Image:      ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}"
           
       # Login against a Docker registry except on PR
       # https://github.com/docker/login-action
@@ -114,7 +127,12 @@ jobs:
           file: ./Dockerfile
       - run: echo "✅ Build and push Docker image status is ${{ job.status }}."
 
-    
+      - name: Log into Docker Hub for Scout
+        uses: docker/login-action@v4.6.0
+        with:
+          username: ${{ secrets.DOCKER_USER }}
+          password: ${{ secrets.DOCKER_PAT }}
+
       
 
     # Docker Scout display a quickview, cves, recommendations output
