@@ -12,25 +12,7 @@ RUN apk add --no-cache python3 make g++
 
 # Copy package files
 COPY package*.json ./
-RUN npm install
-
-# Install dotenv package
-RUN npm install dotenv
-
-# Install missing Babel plugin
-RUN npm install --save-dev @babel/plugin-proposal-private-property-in-object
-
-# Install complete Babel preset for React
-RUN npm install --save-dev @babel/preset-react @babel/plugin-proposal-private-property-in-object
-
-# Install all Babel dependencies at once
-RUN npm install --save-dev \
-    @babel/core \
-    @babel/preset-env \
-    @babel/preset-react \
-    @babel/plugin-proposal-private-property-in-object \
-    @babel/plugin-transform-private-property-in-object \
-    babel-preset-react-app
+RUN npm ci
 
 # Set build environment variables directly instead of using .env file
 ENV SKIP_PREFLIGHT_CHECK=true \
